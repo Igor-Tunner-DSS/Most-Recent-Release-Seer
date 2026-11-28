@@ -1,9 +1,11 @@
-import com.seer.ResponseDto;
-package com.seer;
+package com.seer.service;
 
-public static class Formatter {
+import com.seer.dto.ResponseDto;
+
+public class Formatter {
     public static String BytesToFormattedSize(long bytes) {
         // to be implemented
+        return "";
     }
     public static void PrettyPrintBody(ResponseDto response) {
         // to be implemented

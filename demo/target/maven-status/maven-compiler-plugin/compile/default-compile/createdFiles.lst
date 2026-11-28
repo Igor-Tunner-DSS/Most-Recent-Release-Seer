@@ -1,0 +1,16 @@
+com\seer\Main.class
+com\seer\release\AssetType.class
+com\seer\dto\AssetDto.class
+com\seer\dto\ReleaseDto.class
+com\seer\dto\AuthorDto.class
+com\seer\release\ObjectFactory.class
+com\seer\dataaccess\GithubClient$1.class
+com\seer\dto\ResponseDto.class
+com\seer\release\GetReleasesResponse.class
+com\seer\service\Formatter.class
+com\seer\controller\ReleaseSoapController.class
+com\seer\release\GetReleasesRequest.class
+com\seer\release\package-info.class
+com\seer\service\ReleaseService.class
+com\seer\dataaccess\GithubClient.class
+com\seer\release\ReleaseType.class

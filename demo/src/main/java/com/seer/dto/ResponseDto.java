@@ -1,6 +1,7 @@
-import com.seer.ReleaseDto;
+package com.seer.dto;
+
 import java.time.Instant;
-package com.seer;
+import java.util.List;
 
 public record ResponseDto(
     List<ReleaseDto> body,

@@ -1,9 +1,9 @@
-package com.seer;
+package com.seer.dto;
 import java.time.Instant;
-import com.seer.AssetDto;
-import com.seer.AuthorDto;
-import tools.jackson.annotation.JsonProperty;
-import tools.jackson.annotation.JsonIgnoreProperties;
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ReleaseDto (
@@ -21,5 +21,6 @@ public record ReleaseDto (
 ) {
     public boolean CheckStatus() {
         // to be implemented
+        return true;
     }
 }

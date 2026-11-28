@@ -1,4 +1,4 @@
-package com.seer;
+package com.seer.service;
 
 public class ReleaseService {
     

@@ -1,15 +1,15 @@
-package com.seer;
+package com.seer.dto;
 
-import tools.jackson.annotation.JsonProperty;
-import tools.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record AuthorDto (
     int id,
     @JsonProperty("login")
-    string loginName,
+    String loginName,
     @JsonProperty("avatar_url")
-    string avatarUrl,
-    @JsonProperty("url")
-    string profileUrl
+    String avatarUrl,
+    @JsonProperty("html_url")
+    String profileUrl
 ) {}

@@ -1,11 +1,17 @@
-package com.seer;
+package com.seer.dataaccess;
 
-import com.seer.ReleaseDto;
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.List;
+
+import com.seer.dto.ReleaseDto;
+
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 public class GithubClient {
     public List<ReleaseDto> getReleases(String owner, String repo) {
@@ -14,15 +20,28 @@ public class GithubClient {
                 .uri(URI.create("https://api.github.com/repos/"+owner+"/"+repo+"/releases"))
                 .GET()
                 .build();
-        
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        ObjectMapper mapper = new ObjectMapper(); 
+        HttpResponse<String> response = null;
         try {
-            List<ReleaseDto> releases = mapper.readValue(response.body(), new TypeReference<List<>ReleaseDto>(){})
-            System.out.println(releases.get(0).author());
-        } catch (Exception e) {
-            e.printStackTrace();
+            response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        } catch (IOException e) {
+            System.out.println("Error while sending request: " + e.getMessage());
+        } catch (InterruptedException ex) {   
+            System.getLogger(GithubClient.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
+        ObjectMapper mapper = new ObjectMapper();
+        List<ReleaseDto> releases = null;
+        try {
+            if (response == null) return null;
+            String body = response.body();
+            long contentLength = response.headers().firstValueAsLong("Content-Length").orElse(0L);
+            if (body == null || body.isBlank() || contentLength <= 2) return null;
+            releases = mapper.readValue(body, new TypeReference<List<ReleaseDto>>(){});
+            return releases;
+        } catch (JacksonException e) {
+            System.err.println("Error while mapping values: " + e.getMessage());
+        }
+
+        return releases;
     
     }
 }
