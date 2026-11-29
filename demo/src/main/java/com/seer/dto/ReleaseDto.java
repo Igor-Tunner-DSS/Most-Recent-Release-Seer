@@ -8,7 +8,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ReleaseDto (
     int id,
-    String url,
+    String description,
     @JsonProperty("html_url")
     String htmlUrl,
     @JsonProperty("published_at")

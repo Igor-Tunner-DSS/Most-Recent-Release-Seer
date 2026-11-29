@@ -1,6 +1,7 @@
 package com.seer;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 import com.seer.dataaccess.GithubClient;
@@ -14,7 +15,13 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         GithubClient client = new GithubClient();
         System.out.print("Owner of repo to scan: ");
-        String owner = scanner.nextLine();
+        String owner;
+        try {
+            owner = scanner.nextLine();
+        } catch (NoSuchElementException e) {
+            System.err.println("Scanner does not work in this environment.  \u001B[33mIf running from a docker build, remember to use the -i (interactive) and -t (TTY) flags along with the docker run command\u001B[0m.");
+            return;
+        }
         System.out.print("Repo to scan (owner = " + owner + "): ");
         String repo = scanner.nextLine();
         List<ReleaseDto> releases = client.getReleases(owner, repo);

@@ -9,20 +9,27 @@ elementFormDefault="qualified">
         <xs:element name="id" type="xs:int"></xs:element>
         <xs:element name="downloadUrl" type="xs:string"></xs:element>
         <xs:element name="fileName" type="xs:string"></xs:element>
-        <xs:element name="label" type="xs:string"></xs:element>
         <xs:element name="contentType" type="xs:string"></xs:element>
         <xs:element name="sizeBytes" type="xs:long"></xs:element>
+    </xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="AuthorType">
+    <xs:sequence>
+        <xs:element name="id" type="xs:int"></xs:element>
+        <xs:element name="loginName" type="xs:string"></xs:element>
+        <xs:element name="avatarUrl" type="xs:string"></xs:element>
+        <xs:element name="profileUrl" type="xs:string"></xs:element>
     </xs:sequence>
 </xs:complexType>
 
 <xs:complexType name="ReleaseType">
     <xs:sequence>
         <xs:element name="id" type="xs:int"></xs:element>
-        <xs:element name="url" type="xs:string"></xs:element>
         <xs:element name="htmlUrl" type="xs:string"></xs:element>
         <xs:element name="description" type="xs:string"></xs:element>
         <xs:element name="publishedAt" type="xs:dateTime"></xs:element>
-        <xs:element name="author" type="xs:string"></xs:element>
+        <xs:element name="author" type="AuthorType"></xs:element>
         <xs:element name="name" type="xs:string"></xs:element>
         <xs:element name="tagName" type="xs:string"></xs:element>
         <xs:element name="asset" type="AssetType" minOccurs="0" maxOccurs="unbounded"></xs:element>

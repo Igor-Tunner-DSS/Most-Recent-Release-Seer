@@ -9,7 +9,7 @@ public record AssetDto (
     @JsonProperty("browser_download_url")
     String downloadUrl,
     @JsonProperty("name")
-    String label,
+    String fileName,
     @JsonProperty("content_type")
     String contentType,
     @JsonProperty("size")
