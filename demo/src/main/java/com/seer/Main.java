@@ -15,15 +15,27 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         GithubClient client = new GithubClient();
         System.out.print("Owner of repo to scan: ");
-        String owner;
+        String owner = "";
         try {
             owner = scanner.nextLine();
         } catch (NoSuchElementException e) {
             System.err.println("Scanner does not work in this environment.  \u001B[33mIf running from a docker build, remember to use the -i (interactive) and -t (TTY) flags along with the docker run command\u001B[0m.");
             return;
         }
+        if (owner.equals("")) {
+            owner = "Teyliu";
+            // # Removed temporarily for testing
+            // System.err.println("Please provide a repo owner");
+            // return;
+        }
         System.out.print("Repo to scan (owner = " + owner + "): ");
         String repo = scanner.nextLine();
+        if (repo.equals("")) {
+            repo = "PVZF-Translation";
+            // # Removed temporarily for testing
+            // System.err.println("Please provide a repo");
+            // return;
+        }
         List<ReleaseDto> releases = client.getReleases(owner, repo);
         if (releases == null) {
             System.out.println("No releases to be found!");

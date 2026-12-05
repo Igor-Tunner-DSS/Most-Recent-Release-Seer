@@ -1,3 +1,6 @@
+.env
+
+## Github-generated Java boilerplate
 # Compiled class file
 *.class
 target/
