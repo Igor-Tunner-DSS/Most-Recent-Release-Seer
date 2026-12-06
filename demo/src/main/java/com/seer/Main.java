@@ -6,6 +6,7 @@ import java.util.Scanner;
 
 import com.seer.dataaccess.GithubClient;
 import com.seer.dto.ReleaseDto;
+import com.seer.service.Formatter;
 
 public class Main {
     // run command: mvn compile exec:java
@@ -42,9 +43,7 @@ public class Main {
             return;
         }
         System.out.println("Program has found " + releases.size() + " release(s)!");
-        for (int i = 0; i < releases.size(); i++) {
-            System.out.println(releases.get(i));
-        }
+        Formatter.PrettyPrintBody(releases);
 
         System.out.println("\n\n\n<<<END OF Main PROGRAM>>>\n\n\n");
     }
