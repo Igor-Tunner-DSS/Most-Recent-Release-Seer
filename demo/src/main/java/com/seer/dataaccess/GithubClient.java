@@ -5,6 +5,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.net.http.HttpRequest.Builder;
 import java.util.List;
 
 import com.seer.dto.ReleaseDto;
@@ -21,26 +22,24 @@ public class GithubClient {
 
     public List<ReleaseDto> getReleases(String owner, String repo) {
         HttpClient client = HttpClient.newHttpClient();
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("https://api.github.com/repos/"+owner+"/"+repo+"/releases"))
-                .header("Authorization", "Bearer " + authToken)
-                .GET()
-                .build();
+        Builder builder = HttpRequest.newBuilder()
+                .uri(URI.create("https://api.github.com/repos/"+owner+"/"+repo+"/releases")).GET();
+        if (!authToken.equals("")) builder = builder.header("Authorization", "Bearer " + authToken);
+        HttpRequest request = builder.build();
         HttpResponse<String> response = null;
         try {
             response = client.send(request, HttpResponse.BodyHandlers.ofString());
         } catch (IOException e) {
-            System.out.println("Error while sending request: " + e.getMessage());
-        } catch (InterruptedException ex) {   
-            System.getLogger(GithubClient.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            System.err.println("Error while sending request: " + e.getMessage());
+        } catch (InterruptedException e) {   
+            System.err.println("Error while sending request: " + e.getMessage());
         }
         ObjectMapper mapper = new ObjectMapper();
         List<ReleaseDto> releases = null;
         try {
             if (response == null) return null;
             String body = response.body();
-            long contentLength = response.headers().firstValueAsLong("Content-Length").orElse(0L);
-            if (body == null || body.isBlank() || contentLength <= 2) return null;
+            if (body == null || body.isBlank()) return null;
             if (body.contains("API rate limit exceeded")) {
                 System.err.println("Error while fetching releases: Github API rate limit was exceeded");
                 return null;
