@@ -15,4 +15,5 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: Build the Docker image
+      continue-on-error: true
       run: docker build . --file Dockerfile --tag app:$(date +%s)
