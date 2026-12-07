@@ -6,17 +6,22 @@ import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 import com.seer.dataaccess.GithubClient;
+import com.seer.dataaccess.SQLiteClient;
 import com.seer.dto.ReleaseDto;
 import com.seer.dto.ResponseDto;
 import com.seer.service.Formatter;
+import com.seer.service.LocalCacher;
+
 
 public class Main {
+    private static SQLiteClient db = new SQLiteClient("/demo/data/cache.db");
+    private static Scanner scanner = new Scanner(System.in);
+    private static GithubClient client = new GithubClient();
+    
     // run command: mvn compile exec:java
     public static void main(String[] args) {
         System.out.println("\n\n\n<<<START OF Main PROGRAM>>>\n\n\n");
 
-        Scanner scanner = new Scanner(System.in);
-        GithubClient client = new GithubClient();
         System.out.print("Owner of repo to scan: ");
         String owner;
         int limit;
@@ -73,8 +78,24 @@ public class Main {
             return;
         }
         System.out.println("Program has found " + releases.size() + " release(s)!");
-        Formatter.PrettyPrintBody(new ResponseDto(releases, Instant.now(), limit));
+        ResponseDto response = new ResponseDto(owner, repo, releases, Instant.now(), limit);
+        Formatter.prettyPrintBody(response);
 
+        try {
+            db.initSchema();
+            LocalCacher cacher = new LocalCacher(db);
+            long id = cacher.cache(response);
+            System.out.println("Cached this response to id: " + id);
+            List<ResponseDto> cache = cacher.loadCache();
+            for (ResponseDto response : cache) {
+                Formatter.prettyPrintBody(response);
+                System.out.println("-------------------------------------------");
+                System.out.println("+ + + + + + + + + + + + + + + + + + + + + +");
+                System.out.println("-------------------------------------------");
+            }
+        } catch (Exception e) {
+            System.err.println("Error while caching response: " + e.getMessage());
+        }
         System.out.println("\n\n\n<<<END OF Main PROGRAM>>>\n\n\n");
     }
 }

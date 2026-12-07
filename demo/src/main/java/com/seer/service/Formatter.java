@@ -23,21 +23,21 @@ private static final String GREEN = "\u001B[32m";
 private static final String YELLOW = "\u001B[33m";
 private static final String BLUE = "\u001B[34m";
 
-private static String BytesToFormattedSize(long bytes) {
+private static String bytesToFormattedSize(long bytes) {
     if (bytes > 1024 * 1024 * 1024) return String.format("%.2f GB", bytes / 1024.0 / 1024.0 / 1024.0);
     else if (bytes > 1024 * 1024) return String.format("%.2f MB", bytes / 1024.0 / 1024.0);
     else if (bytes > 1024) return String.format("%.2f KB", bytes / 1024.0);
     else return String.format("%d bytes", bytes);
 }
 
-private static String FormatInstant(Instant instant) {
+private static String formatInstant(Instant instant) {
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss (z)")
                                                    .withLocale(Locale.US)
                                                    .withZone(ZoneId.systemDefault());
     return formatter.format(instant);
 }
 
-public static void PrettyPrintBody(ResponseDto body) {
+public static void prettyPrintBody(ResponseDto body) {
     PrintStream out = new PrintStream(System.out, true, StandardCharsets.UTF_8);
     if (body == null) {
         System.out.println(YELLOW + "No response." + RESET);
@@ -49,7 +49,7 @@ public static void PrettyPrintBody(ResponseDto body) {
         BOLD, CYAN, RESET,
         releases == null ? 0 : releases.size(),
         DIM, body.limit(),
-        body.fetchedAt() == null ? "unknown" : FormatInstant(body.fetchedAt()),
+        body.fetchedAt() == null ? "unknown" : formatInstant(body.fetchedAt()),
         RESET
     );
 
@@ -120,7 +120,7 @@ public static void PrettyPrintBody(ResponseDto body) {
                 GREEN,
                 asset.fileName() == null ? "unnamed" : asset.fileName(),
                 RESET,
-                DIM, BytesToFormattedSize(asset.sizeBytes()), RESET,
+                DIM, bytesToFormattedSize(asset.sizeBytes()), RESET,
                 DIM,
                 asset.contentType() == null ? "unknown type" : asset.contentType(),
                 RESET
