@@ -23,9 +23,13 @@ public class ReleaseSoapController {
         GetReleasesResponse res = new GetReleasesResponse();
         GithubClient client = new GithubClient();
         List<ReleaseDto> releases = client.getReleases(req.getOwner(), req.getRepo());
+        
         if (releases == null) return res;
+        int i = 0;
         for (ReleaseDto release : releases) {
+            if (i > req.getLimit() && req.getLimit() != -1) break;
             res.getRelease().add(utilities.DtoToSOAPType(release));
+            i++;
         }
         return res;
     }

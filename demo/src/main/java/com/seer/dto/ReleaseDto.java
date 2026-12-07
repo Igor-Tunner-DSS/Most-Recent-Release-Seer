@@ -1,4 +1,5 @@
 package com.seer.dto;
+
 import java.time.Instant;
 import java.util.List;
 

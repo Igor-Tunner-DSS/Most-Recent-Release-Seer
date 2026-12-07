@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.util.List;
 
 public record ResponseDto(
-    List<ReleaseDto> body,
+    List<ReleaseDto> releases,
     Instant fetchedAt,
     int limit
 ) {}
