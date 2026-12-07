@@ -87,8 +87,8 @@ public class Main {
             long id = cacher.cache(response);
             System.out.println("Cached this response to id: " + id);
             List<ResponseDto> cache = cacher.loadCache();
-            for (ResponseDto response : cache) {
-                Formatter.prettyPrintBody(response);
+            for (ResponseDto cachedResponse : cache) {
+                Formatter.prettyPrintBody(cachedResponse);
                 System.out.println("-------------------------------------------");
                 System.out.println("+ + + + + + + + + + + + + + + + + + + + + +");
                 System.out.println("-------------------------------------------");

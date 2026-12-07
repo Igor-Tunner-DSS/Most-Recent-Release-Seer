@@ -1,5 +1,5 @@
 .env
-
+demo/data/*
 ## Github-generated Java boilerplate
 # Compiled class file
 *.class
