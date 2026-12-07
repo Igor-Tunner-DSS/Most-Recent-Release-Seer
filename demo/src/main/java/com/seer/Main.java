@@ -1,5 +1,6 @@
 package com.seer;
 
+import java.sql.SQLException;
 import java.time.Instant;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -14,9 +15,9 @@ import com.seer.service.LocalCacher;
 
 
 public class Main {
-    private static SQLiteClient db = new SQLiteClient("/demo/data/cache.db");
-    private static Scanner scanner = new Scanner(System.in);
-    private static GithubClient client = new GithubClient();
+    private static final SQLiteClient db = new SQLiteClient("/demo/data/cache.db");
+    private static final Scanner scanner = new Scanner(System.in);
+    private static final GithubClient client = new GithubClient();
     
     // run command: mvn compile exec:java
     public static void main(String[] args) {
@@ -67,7 +68,7 @@ public class Main {
         else {
             try {
                 limit = Integer.parseInt(n);
-            } catch (Exception e) {
+            } catch (NumberFormatException e) {
                 System.err.println("ERROR: Could not parse the provided integer ");
                 return;
             }
@@ -77,25 +78,38 @@ public class Main {
             System.out.println("No releases to be found!");
             return;
         }
-        System.out.println("Program has found " + releases.size() + " release(s)!");
+        System.out.println("");
+        printSeparator();
         ResponseDto response = new ResponseDto(owner, repo, releases, Instant.now(), limit);
         Formatter.prettyPrintBody(response);
 
         try {
             db.initSchema();
             LocalCacher cacher = new LocalCacher(db);
-            long id = cacher.cache(response);
-            System.out.println("Cached this response to id: " + id);
-            List<ResponseDto> cache = cacher.loadCache();
-            for (ResponseDto cachedResponse : cache) {
-                Formatter.prettyPrintBody(cachedResponse);
-                System.out.println("-------------------------------------------");
-                System.out.println("+ + + + + + + + + + + + + + + + + + + + + +");
-                System.out.println("-------------------------------------------");
-            }
-        } catch (Exception e) {
+            cacher.cache(response);
+            // List<ResponseDto> cache = cacher.loadCache();
+            // for (ResponseDto cachedResponse : cache) {
+            //     System.out.println("");
+            //     
+            //     printSeparator();
+            //     
+            //     System.out.println("");
+            //     Formatter.prettyPrintBody(cachedResponse);
+            //     System.out.println("");
+            //     
+            //     printSeparator();
+            //     
+            //     System.out.println("");
+            // }
+        } catch (SQLException e) {
             System.err.println("Error while caching response: " + e.getMessage());
         }
         System.out.println("\n\n\n<<<END OF Main PROGRAM>>>\n\n\n");
+    }
+
+    private static void printSeparator() {
+        System.out.println("-------------------------------------------");
+        System.out.println("+ + + + + + + + + + + + + + + + + + + + + +");
+        System.out.println("-------------------------------------------");
     }
 }

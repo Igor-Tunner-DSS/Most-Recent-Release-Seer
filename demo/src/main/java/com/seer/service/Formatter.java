@@ -79,7 +79,7 @@ public static void prettyPrintBody(ResponseDto body) {
         );
         out.printf("  %sPublished:%s %s%n",
             DIM, RESET,
-            release.publishedAt() == null ? "unknown" : release.publishedAt()
+            release.publishedAt() == null ? "unknown" : formatInstant(release.publishedAt())
         );
 
         AuthorDto author = release.author();
