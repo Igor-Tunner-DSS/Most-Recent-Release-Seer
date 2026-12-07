@@ -1,4 +1,5 @@
 # Force Linguist to count files inside an ignored folder
-demo/* linguist-vendored=false
-demo/* linguist-generated=false
-demo/* linguist-detectable=true
+demo/** linguist-documentation=false
+demo/** linguist-vendored=false
+demo/**/*.java linguist-detectable=true
+
