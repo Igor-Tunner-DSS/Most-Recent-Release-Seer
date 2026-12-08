@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.ws.server.endpoint.annotation.Endpoint;
 import org.springframework.ws.server.endpoint.annotation.PayloadRoot;
+import org.springframework.ws.server.endpoint.annotation.RequestPayload;
 import org.springframework.ws.server.endpoint.annotation.ResponsePayload;
 
 import com.seer.dataaccess.GithubClient;
@@ -19,7 +20,7 @@ public class ReleaseSoapController {
     
     @PayloadRoot(namespace=NAMESPACE, localPart="GetReleasesRequest")
     @ResponsePayload
-    public GetReleasesResponse getReleases(GetReleasesRequest req) {
+    public GetReleasesResponse getReleases(@RequestPayload GetReleasesRequest req) {
         GetReleasesResponse res = new GetReleasesResponse();
         GithubClient client = new GithubClient();
         List<ReleaseDto> releases = client.getReleases(req.getOwner(), req.getRepo());

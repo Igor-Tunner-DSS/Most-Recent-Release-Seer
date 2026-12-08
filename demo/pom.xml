@@ -28,7 +28,6 @@
 	</scm>
 	<properties>
 		<java.version>25</java.version>
-		<start-class>com.seer.service.SOAPServer</start-class>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -94,6 +93,7 @@
 				<version>3.5.0</version>
 				<configuration>
 					<mainClass>com.seer.service.SOAPServer</mainClass>
+					<!-- <mainClass>com.seer.Main</mainClass> -->
 				</configuration>
 			</plugin>
 
