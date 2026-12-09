@@ -92,8 +92,8 @@
 				<artifactId>exec-maven-plugin</artifactId>
 				<version>3.5.0</version>
 				<configuration>
-					<mainClass>com.seer.service.SOAPServer</mainClass>
-					<!-- <mainClass>com.seer.Main</mainClass> -->
+					<!-- <mainClass>com.seer.service.SOAPServer</mainClass> -->
+					<mainClass>com.seer.Main</mainClass> 
 				</configuration>
 			</plugin>
 

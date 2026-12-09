@@ -2,11 +2,13 @@
 <html>
 <head>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="icon" type="image/x-icon" href="files/favicon.ico">
 </head>
 <body>
     <center>
         <h2>Seja <b>bem vindo</b> a</h2>
-        <h3>meu endpoint SOAP</h3>
+        <h1 id="header">meu endpoint SOAP</h1>
         <p>&lt;Acesse <a href="http://localhost:8080/ws/getReleases.wsdl">http://localhost:8080/ws/getReleases.wsdl</a> para acessar o arquivo .wsdl&gt;</p>
     </center>
     <br>
@@ -14,7 +16,21 @@
     <br>
     <center>
         <img src="files/welcome.png" alt="Welcome image" width="400px" height="400px">
+        <br>
+        <fieldset>
+            <legend>GitHub Release getter (using SOAP architecture)</legend>
+            
+            <label for="owner">Repository Owner:</label>
+            <input type="text" id="owner" name="owner"><br><br>
+            
+            <label for="repo">Repository Name:</label>
+            <input type="text" id="repo" name="repo"><br><br>
+
+            <label for="limit">nº of Releases to show (most recent to oldest):</label>
+            <input type="number" id="limit" name="limit" min="1" max="250000" value="1"><br><br>
+            <button id="getReleasesBtn" onclick="getReleases(this)">Send Request</button><br>
+        </fieldset>
     </center>
-    <script src="js/script.js"></script>
+    <script src="js/script.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,30 @@
+* {
+    box-sizing: border-box;
+    font-family: soapy-hands, 'Courier New', Courier, monospace;
+}
+
+#header {
+    font-family: soapy-bubbles, 'Courier New', Courier, monospace;
+    font-size: 5rem;
+    font-weight: normal;
+    margin: 0;
+}
+
+fieldset legend {
+    font-weight: bold;
+    font-style: italic;
+}
+
+#getReleasesBtn {
+    --hover-cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.5s ease;
+    transition-property: background-color, color;
+}
+
+#getReleasesBtn:hover {
+    background-color: goldenrod; 
+    color: lightgoldenrodyellow; 
+    cursor: var(--hover-cursor);
+}

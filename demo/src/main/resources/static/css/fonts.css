@@ -1,0 +1,29 @@
+@font-face {
+    font-family: soapy-hands;
+    src: url(../files/fonts/SS\ Soapy\ Hands\ Regular.otf);
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: soapy-hands;
+    src: url(../files/fonts/SS\ Soapy\ Hands\ Bold.otf);
+    font-weight: bold;
+    font-style: normal;
+}
+@font-face {
+    font-family: soapy-hands;
+    src: url(../files/fonts/SS\ Soapy\ Hands\ Italic.otf);
+    font-weight: normal;
+    font-style: italic;
+}
+@font-face {
+    font-family: soapy-hands;
+    src: url(../files/fonts/SS\ Soapy\ Hands\ Bold\ Italic.otf);
+    font-weight: bold;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: soapy-bubbles;
+    src: url(../files/fonts/TTFW-SoapyBubbles-Free.ttf);
+}
