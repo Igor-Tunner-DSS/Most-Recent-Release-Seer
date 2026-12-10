@@ -28,7 +28,7 @@ public class ReleaseSoapController {
         if (releases == null) return res;
         int i = 0;
         for (ReleaseDto release : releases) {
-            if (i > req.getLimit() && req.getLimit() != -1) break;
+            if (i == req.getLimit() && req.getLimit() != 0) break;
             res.getRelease().add(utilities.DtoToSOAPType(release));
             i++;
         }
